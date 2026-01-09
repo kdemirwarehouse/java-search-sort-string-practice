@@ -1,0 +1,66 @@
+
+import java.util.Arrays;
+
+public class Main {
+
+    public static void main(String[] args) {
+        String[] names = {
+                "Ali", "Zeynep", "Mehmet", "Ahmet",
+                "Elif", "Can", "Berk", "Ayse"
+        };
+
+        normalizeStrings(names);
+        selectionSort(names);
+
+        System.out.println("Sorted array: " + Arrays.toString(names));
+
+        String target = "Mehmet";
+        int index = binarySearch(names, target);
+
+        if (index != -1) {
+            System.out.println(target + " found at index: " + index);
+        } else {
+            System.out.println(target + " not found");
+        }
+    }
+
+    // Converts all strings to lowercase for consistent comparison
+    static void normalizeStrings(String[] arr) {
+        for (int i = 0; i < arr.length; i++) {
+            arr[i] = arr[i].toLowerCase();
+        }
+    }
+
+    // Selection Sort implementation for String array
+    static void selectionSort(String[] arr) {
+        for (int i = 0; i < arr.length - 1; i++) {
+            int minIndex = i;
+
+            for (int j = i + 1; j < arr.length; j++) {
+                if (arr[j].compareTo(arr[minIndex]) < 0) {
+                    minIndex = j;
+                }
+            }
+
+            String temp = arr[i];
+            arr[i] = arr[minIndex];
+            arr[minIndex] = temp;
+        }
+    }
+
+    // Binary Search (array must be sorted)
+    static int binarySearch(String[] arr, String target) {
+        int left = 0, right = arr.length - 1;
+        target = target.toLowerCase();
+
+        while (left <= right) {
+            int mid = (left + right) / 2;
+            int cmp = arr[mid].compareTo(target);
+
+            if (cmp == 0) return mid;
+            if (cmp < 0) left = mid + 1;
+            else right = mid - 1;
+        }
+        return -1;
+    }
+}
